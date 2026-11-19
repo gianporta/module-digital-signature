@@ -23,6 +23,8 @@ class TagReplacer
     public const TAG_REGEX = '/\{WSIGN#[0-9.,]+#([^}]*)\}/';
     public const FIELD_REGEX = '/\{FIELD:([a-z0-9_]+)\}/';
 
+    private readonly StreamObjectScanner $streamObjectScanner;
+
     /**
      * Cap on the decompressed size of a single FlateDecode stream. Defense
      * against "decompression bombs": a stream of a few KB can expand to
@@ -36,8 +38,9 @@ class TagReplacer
         private readonly \MageOS\DigitalSignature\Api\MergeFieldPoolInterface $mergeFieldPool,
         private readonly \MageOS\DigitalSignature\Model\Pdf\PreviewOrderContext $previewOrderContext,
         private readonly \Magento\Framework\App\Config\ScopeConfigInterface $scopeConfig,
-        private readonly StreamObjectScanner $streamObjectScanner = new StreamObjectScanner()
+        ?StreamObjectScanner $streamObjectScanner = null
     ) {
+        $this->streamObjectScanner = $streamObjectScanner ?? new StreamObjectScanner();
     }
 
     /**

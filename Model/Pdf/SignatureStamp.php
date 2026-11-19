@@ -24,6 +24,8 @@ class SignatureStamp
     private const TEXT_PADDING_PT = 2.0;
     private const MM_TO_POINT = 72 / 25.4;
 
+    private readonly StreamObjectScanner $streamObjectScanner;
+
     /**
      * Matches the exact "X Y Td (tag) Tj" sequence SignatureTagInjector
      * writes: the operand order and the tag content are the only two things
@@ -36,8 +38,9 @@ class SignatureStamp
     public function __construct(
         private readonly PageTreeResolver $pageResolver,
         private readonly IncrementalUpdateWriter $updateWriter,
-        private readonly StreamObjectScanner $streamObjectScanner = new StreamObjectScanner()
+        ?StreamObjectScanner $streamObjectScanner = null
     ) {
+        $this->streamObjectScanner = $streamObjectScanner ?? new StreamObjectScanner();
     }
 
     public function stampAt(string $pdf, string $text): string

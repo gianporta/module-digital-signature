@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## [0.6.4] - 2026-11-19
+### Fixed
+- **Magento DI compilation with PHP 8.1+**: avoid default constructor parameters containing
+  instantiated service objects in `TagReplacer` and `SignatureStamp`. Compiled DI metadata
+  serialized those defaults and later failed because `StreamObjectScanner` has no `__set_state()`.
+
 ## [0.6.3] - 2026-10-27
 ### Added
 - **Dummy provider: visible signing stamp**: the test-only Dummy provider now draws a
