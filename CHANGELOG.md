@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## [0.6.5] - 2026-12-02
+### Compatibility
+- **Mage-OS 4.0.0** is now supported and verified: clean `composer require` (path-repository,
+  `symlink:false`), `setup:install`, `setup:di:compile`, `setup:upgrade` (idempotent),
+  `setup:static-content:deploy -f`, `module:disable`/`enable`, storefront and admin, Playwright
+  PDF builder flow, unit suite (475 tests) on PHP 8.1 and 8.5. No code change needed.
+
 ## [0.6.4] - 2026-11-19
 ### Fixed
 - **Magento DI compilation with PHP 8.1+**: avoid default constructor parameters containing
