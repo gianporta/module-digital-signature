@@ -326,6 +326,21 @@ class TagReplacerTest extends TestCase
         self::assertStringContainsString('cliente.reale@example.com', $result);
     }
 
+    public function testReplaceMergeFieldsWritesWinAnsiBytes(): void
+    {
+        $pdf = $this->buildPdf('BT (' . self::TAG . ' {FIELD:grand_total}) Tj ET');
+
+        $contextMock = $this->createMock(\MageOS\DigitalSignature\Model\MergeField\Context::class);
+        $providerMock = $this->createMock(\MageOS\DigitalSignature\Api\MergeFieldProviderInterface::class);
+        $providerMock->method('resolve')->willReturn('€70.00 Società');
+        $this->mergeFieldPoolMock->method('get')->willReturn($providerMock);
+
+        $result = $this->tagReplacer->replaceSignerEmail($pdf, 'cliente.reale@example.com', $contextMock);
+
+        self::assertStringContainsString("\x8070.00 Societ\xE0", $result);
+        self::assertStringNotContainsString('€', $result);
+    }
+
     public function testReplaceSignerEmailAppliesConfiguredTagColorDuringRealGeneration(): void
     {
         $contextMock = $this->createMock(\MageOS\DigitalSignature\Model\MergeField\Context::class);

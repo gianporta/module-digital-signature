@@ -160,6 +160,10 @@ class TagReplacer
                     $actualContext = $context ?? $this->previewOrderContext->getContext();
                     $provider = $this->mergeFieldPool->get($code);
                     $resolved = $provider->resolve($actualContext);
+                    // Text in a content stream is written with single-byte
+                    // simple fonts (typically /WinAnsiEncoding): UTF-8 bytes
+                    // would render as mojibake (e.g. "€" as "â‚¬").
+                    $resolved = mb_convert_encoding($resolved, 'Windows-1252', 'UTF-8');
                     return addcslashes($resolved, "\\()");
                 };
                 $newContent = preg_replace_callback(self::FIELD_REGEX, $fieldReplacer, $newContent);
