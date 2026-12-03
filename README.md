@@ -18,6 +18,13 @@ The core module (`src/`) works with the **Luma** theme. For **Hyvä** (Tailwind/
 the `src-hyva/` satellite module is available: it only replaces the frontend templates and
 reuses the same backend.
 
+## Development process
+
+This module is developed with AI assistance (Claude, Anthropic) under human review: every change —
+including commits — is authored or reviewed by the maintainer before being merged or published. AI
+involvement is disclosed here for transparency; it does not change responsibility for the code, which
+remains with the human maintainer.
+
 ## Why agencies choose this module
 
 - **A sellable feature, not just a technical add-on.** Digital signature on orders/contracts
