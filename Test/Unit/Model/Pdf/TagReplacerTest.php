@@ -132,6 +132,19 @@ class TagReplacerTest extends TestCase
         $this->tagReplacer->replaceSignerEmail($pdf, 'a@b.it');
     }
 
+    public function testReplaceThrowsWhenOnlyMergeFieldsArePresent(): void
+    {
+        $pdf = $this->buildPdf('BT (Order {FIELD:order_number}) Tj ET');
+
+        $providerMock = $this->createMock(\MageOS\DigitalSignature\Api\MergeFieldProviderInterface::class);
+        $providerMock->method('resolve')->willReturn('100000001');
+        $this->mergeFieldPoolMock->method('get')->willReturn($providerMock);
+
+        $this->expectException(\MageOS\DigitalSignature\Exception\NoSignatureTagException::class);
+
+        $this->tagReplacer->replaceSignerEmail($pdf, 'a@b.it');
+    }
+
     public function testStreamUnderDecompressionCapIsParsed(): void
     {
         // Legitimate FlateDecode stream (small content): the tag is readable.
